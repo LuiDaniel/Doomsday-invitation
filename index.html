@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <title>Para ti 💌</title>
+
+  <!-- Vista previa al compartir el link por WhatsApp: cursi a propósito, para no revelar la sorpresa -->
+  <meta property="og:title" content="Tengo algo especial para ti 💌">
+  <meta property="og:description" content="Ábrelo con el volumen alto 💗">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Montserrat:wght@500;600&family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ PÁGINA CURSI (trampa): rosas, pasteles y música romántica… hasta que Doom intercepta ============ -->
+<div id="cute">
+  <div class="c-bokeh"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <canvas id="cuteFx" class="g-fx"></canvas>
+  <div class="c-box" id="cBox">
+    <p class="c-title" id="cTitle"></p>
+    <p class="c-sub" id="cSub">Alguien preparó algo muy especial para ti</p>
+    <p class="c-line" id="cLine"></p>
+    <button class="c-btn" id="cBtn">Abrir mi sorpresa 💌</button>
+  </div>
+  <div class="c-tint" id="cTint"></div>
+  <canvas id="cuteStatic" class="g-static"></canvas>
+</div>
+
+<!-- ============ INICIO · TRANSMISIÓN ENTRANTE (emblema 3D + humo + radio) ============ -->
+<div id="gate">
+  <canvas id="gateSmokeBack" class="g-fx"></canvas>
+  <div class="g-center">
+    <!-- logo oficial de Avengers: Doomsday (ruta en config.logoInicio) -->
+    <div class="g-logo" id="gLogo">
+      <img id="gLogoImg" alt="Avengers: Doomsday">
+      <div class="g-logo-sweep"></div>
+    </div>
+    <div class="emblem" id="emblem">
+      <div class="emblem-3d" id="emblem3d">
+        <!-- las capas de grosor (extrusión) se generan por código -->
+        <div class="em-face"></div>
+        <div class="em-shine"></div>
+        <!-- escudo de Doom en metal 3D con iluminación real (WebGL) -->
+        <canvas class="em-gl" id="emblemGL" width="512" height="512"></canvas>
+      </div>
+    </div>
+    <div class="g-text">
+      <p class="g-title" id="gTitle">TRANSMISIÓN ENTRANTE</p>
+      <p class="g-origin" id="gOrigin">ORIGEN · LATVERIA</p>
+    </div>
+  </div>
+  <canvas id="gateSmokeFront" class="g-fx"></canvas>
+  <canvas id="gateStatic" class="g-static"></canvas>
+  <div class="g-grain"></div>
+  <div class="g-bottom" id="gBottom">
+    <p class="g-tap">Toca la pantalla para recibirla</p>
+    <p class="g-rotate portrait-only">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/></svg>
+      Gira tu celular · Sube el volumen
+    </p>
+    <p class="g-rotate landscape-only">Sube el volumen</p>
+  </div>
+</div>
+
+<div id="rotor">
+<div id="app">
+
+  <!-- ============ ESCENA 1 · DOOM DESCIENDE ============ -->
+  <section class="scene" id="s1">
+    <video id="vCaida" class="fullvid" playsinline preload="auto" src="assets/video/doom-cae.mp4"></video>
+    <!-- Respaldo animado (se usa si aún no existe el video) -->
+    <div class="fallback" id="fbCaida">
+      <div class="sky"></div>
+      <div class="comet"></div>
+      <div class="ground"></div>
+    </div>
+    <canvas id="fxCaida" class="fx"></canvas>
+  </section>
+
+  <!-- ============ ESCENA 2 + 3 · DOOM HABLA / LA DECISIÓN ============ -->
+  <section class="scene" id="s2">
+    <video id="vMano" class="fullvid" playsinline preload="auto" src="assets/video/doom-mano.mp4"></video>
+    <!-- imagen de Doom que aparece tras el video (ruta en config.js) -->
+    <img id="imgDoom" class="fullimg" alt="">
+    <!-- Doom "vivo": humo, capa, respiración y habla (WebGL) -->
+    <canvas id="doomGL" class="doomgl"></canvas>
+    <div class="fallback" id="fbMano">
+      <svg viewBox="0 0 300 500" class="figure" aria-hidden="true">
+        <defs>
+          <radialGradient id="gHand" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#d6ffd9"/>
+            <stop offset="40%" stop-color="#39ff6a"/>
+            <stop offset="100%" stop-color="#39ff6a" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- figura encapuchada genérica -->
+        <path d="M150 60 C100 60 85 110 88 150 C60 175 40 260 30 500 H270 C260 260 240 175 212 150 C215 110 200 60 150 60 Z" fill="#050806"/>
+        <path d="M150 85 C120 85 110 115 112 145 C115 175 130 190 150 190 C170 190 185 175 188 145 C190 115 180 85 150 85 Z" fill="#1a1f1b"/>
+        <path d="M128 135 H143 M157 135 H172" stroke="#39ff6a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M212 220 C235 200 250 170 252 130" stroke="#050806" stroke-width="26" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <div class="vignette"></div>
+    <div class="hand-glow" id="handGlow"></div>
+
+    <div class="subs" id="subs"></div>
+
+    <div class="choices" id="choices">
+      <p class="question" id="question"></p>
+      <button class="btn-si" id="btnSi">
+        <video id="vBoton" muted loop playsinline preload="auto" src="assets/video/boton-si.mp4"></video>
+        <span class="si-shade"></span>
+        <svg class="si-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45"/></svg>
+        <span class="si-label">SÍ</span>
+        <span class="si-sub">mantén presionado</span>
+      </button>
+      <button class="btn-no" id="btnNo">NO</button>
+      <p class="toast" id="toast"></p>
+    </div>
+
+    <div class="portal" id="portal"><span>En la Tierra-616<br>ya dijiste que sí.</span></div>
+    <canvas id="fxDecision" class="fx"></canvas>
+    <!-- el Mjolnir sale del fondo: luz de tormenta, martillo 3D y rayos -->
+    <div id="stormLight"></div>
+    <div id="stormTint"></div>
+    <canvas id="mjolnirGL" class="fx"></canvas>
+    <canvas id="fxLightning" class="fx"></canvas>
+    <!-- vidrio: grietas mientras mantiene presionado y estallido al sellar el pacto -->
+    <canvas id="fxGlass" class="fx"></canvas>
+  </section>
+
+  <!-- ============ ESCENA 4 · CÍCLOPE INTERCEPTA ============ -->
+  <section class="scene" id="s4">
+    <video id="vCiclope" class="fullvid" playsinline preload="auto" src="assets/video/ciclope.mp4"></video>
+    <div class="hud">
+      <span class="hud-tl">⚠ INTERCEPCIÓN</span>
+      <span class="hud-tr">X · <b>PROTOCOLO</b></span>
+      <span class="hud-bl" id="hudLog">ENLACE HOLOGRÁFICO...</span>
+    </div>
+    <div class="holo" id="holo">
+      <div class="beamcone"></div>
+      <div class="holo-img">
+        <img id="imgCiclope" data-src="assets/img/ciclope.png" alt="">
+        <svg class="holo-fallback" id="fbCiclope" viewBox="0 0 200 260" aria-hidden="true">
+          <path d="M100 20 C65 20 52 50 54 85 C55 110 70 135 100 135 C130 135 145 110 146 85 C148 50 135 20 100 20 Z"/>
+          <path d="M30 260 C35 190 60 160 100 155 C140 160 165 190 170 260 Z"/>
+          <rect x="56" y="66" width="88" height="20" rx="6" class="visor"/>
+        </svg>
+        <div class="scan"></div>
+      </div>
+    </div>
+    <canvas id="fxBlast" class="fx"></canvas>
+    <canvas id="fxBeam" class="fx"></canvas>
+  </section>
+
+  <!-- ============ ESCENA 5 · EL BOLETO ============ -->
+  <section class="scene" id="s5">
+    <div class="s5-bg"></div>
+    <!-- fondo: el edit de Doom en bucle, oscurecido para que el boleto se lea -->
+    <video id="vBoleto" class="s5-video" muted loop playsinline preload="auto" src="assets/video/fondo-boleto.mp4"></video>
+    <div class="s5-shade"></div>
+    <canvas id="fxTicket" class="fx"></canvas>
+    <div class="s5-content">
+      <div class="ticket" id="ticket">
+        <div class="foil" id="foil"></div>
+        <div class="t-head">
+          <span>PROTOCOLO DOOMSDAY</span>
+          <span>ADMIT ONE</span>
+        </div>
+        <h1 class="t-title" id="tTitle"></h1>
+        <p class="t-recruit">RECLUTA: <b id="tName"></b></p>
+        <div class="t-body">
+          <div class="t-grid">
+            <div><small>FECHA</small><b id="tFecha"></b></div>
+            <div><small>HORA</small><b id="tHora"></b></div>
+            <div><small>SALA</small><b id="tSala"></b></div>
+            <div><small>ASIENTO</small><b id="tAsiento"></b></div>
+            <div class="wide"><small>CINE</small><b id="tCine"></b></div>
+          </div>
+          <canvas class="scratch" id="scratch"></canvas>
+        </div>
+        <div class="t-foot">
+          <span id="tFrom"></span>
+          <span class="barcode"></span>
+        </div>
+      </div>
+
+      <div class="side">
+        <p class="mission">MISIÓN ACEPTADA</p>
+        <p class="mission-sub">Raspa tu boleto, confirma y guarda la fecha.</p>
+        <div class="actions">
+          <a class="btn-main" id="btnWa" target="_blank" rel="noopener">CONFIRMAR MISIÓN</a>
+          <div class="row">
+            <button class="btn-ghost" id="btnCal">Calendario</button>
+            <button class="btn-ghost btn-next" id="btnNext">Continuar ▸</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ESCENA 6 · CUENTA REGRESIVA FINAL ============ -->
+  <section class="scene" id="s6">
+    <video id="vContador" class="fullvid" muted loop playsinline preload="auto" src="assets/video/contador.mp4"></video>
+    <div class="s6-shade"></div>
+    <div class="final" id="final">
+      <div class="final-count">
+        <div class="unit"><b id="fMo">00</b><small>MESES</small></div>
+        <span class="colon">:</span>
+        <div class="unit"><b id="fD">00</b><small>DÍAS</small></div>
+        <span class="colon">:</span>
+        <div class="unit"><b id="fH">00</b><small>HORAS</small></div>
+        <span class="colon">:</span>
+        <div class="unit"><b id="fM">00</b><small>MINUTOS</small></div>
+        <span class="colon">:</span>
+        <div class="unit"><b id="fS">00</b><small>SEGUNDOS</small></div>
+      </div>
+      <p class="final-sub" id="finalSub"></p>
+    </div>
+    <button class="final-again" id="btnAgain">↺ Ver de nuevo</button>
+  </section>
+
+  <!-- capas de cine: sobreexposición (luz del rayo) y fundido a negro -->
+  <div id="exposure"></div>
+  <div id="blackout"></div>
+</div>
+</div>
+
+<!-- Three.js: el Mjolnir en 3D (si no carga, el resto funciona igual) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

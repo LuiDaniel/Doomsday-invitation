@@ -1,0 +1,27 @@
+ARCHIVOS QUE USA LA INVITACIÓN
+(si alguno no existe, la página usa automáticamente un respaldo animado)
+
+TODO VA EN HORIZONTAL (16:9), igual que el tráiler.
+
+video/doom-cae.mp4    Doom cayendo del cielo (con sonido)
+video/doom-mano.mp4   Doom levantando la mano (se congela en el último cuadro)
+video/boton-si.mp4    Bucle corto de fondo para el botón "SÍ" (sin sonido)
+video/ciclope.mp4     Cíclope disparando (al terminar, el rayo sale de sus ojos y llena la pantalla de luz)
+video/contador.mp4    Habitación verde de Doom, SIN el contador de Marvel (bucle de 5 s). Fondo de la escena final.
+audio/ciclope.m4a     Sonido de Cíclope: tráiler (entra de a poco) + grito largo, disparo y explosión de X-Men
+audio/entrada-doom.m4a  Música de la entrada de Doom (golpe fuerte en el aterrizaje)
+audio/musica.m4a      Música de fondo (desde que Doom habla hasta el final)
+video/boton-si.mp4    Doom en verde (enderezado, recortado en cuadrado, bucle ida y vuelta)
+
+img/doom.jpg          Doom mientras habla (del póster, recortado en horizontal y ampliado 2x).
+                      Se anima con WebGL: humo, capa, respiración, habla. Puntos de la máscara en config.js (doomCara)
+img/latveria.svg      Emblema de respaldo (solo si el celular no tiene WebGL; normalmente se ve el escudo 3D
+                      del medallón de Doom, generado por código en main.js)
+video/fondo-boleto.mp4  Edit de Doom enderezado, sin marca de agua, en bucle: fondo del boleto
+audio/contador.m4a    Sonido original del contador (bucle continuo de 5 s)
+audio/radio.m4a       Radio entrecortada del inicio
+img/ciclope.png       (solo si NO hay ciclope.mp4) Cíclope en holograma, ideal SIN fondo
+img/og.jpg            Imagen de vista previa al mandar el link por WhatsApp (1200x630)
+
+audio/doom-voz.mp3    (opcional) voz de Doom diciendo el diálogo
+audio/tema.mp3        (opcional) música de fondo desde la escena de los botones

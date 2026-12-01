@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Emblema PROVISIONAL (se reemplaza por el logo real de Latveria).
+       Formas blancas sobre transparente: se usa como máscara para el metal 3D. -->
+  <g fill="#fff" fill-rule="evenodd">
+    <!-- aro exterior -->
+    <path d="M200 8a192 192 0 1 0 0.01 0zM200 30a170 170 0 1 1-0.01 0z"/>
+    <!-- aro interior con muescas -->
+    <path d="M200 52a148 148 0 1 0 0.01 0zM200 64a136 136 0 1 1-0.01 0z"/>
+    <g>
+      <rect x="194" y="40" width="12" height="26"/>
+      <rect x="194" y="334" width="12" height="26"/>
+      <rect x="40" y="194" width="26" height="12"/>
+      <rect x="334" y="194" width="26" height="12"/>
+    </g>
+    <!-- máscara estilizada -->
+    <path d="M128 112h144v70l-24 26v74c0 14-11 26-26 30l-22 6-22-6c-15-4-26-16-26-30v-74l-24-26z
+             M150 150h40v14h-40z M210 150h40v14h-40z M176 246h48v10h-48z"/>
+    <path d="M196 170h8v44h-8z"/>
+  </g>
+</svg>
