@@ -72,7 +72,7 @@ window.CONFIG = {
     'He cruzado mil realidades para encontrarte.',
     'He venido por <b>ti</b>.',     // el audio sigue diciendo "He venido a recolectarte"; solo cambia el subtítulo
   ],
-  pregunta: '¿Te unirás a mí... en el cine?',
+  pregunta: '¿Vendrás conmigo... al cine?',
 
   // Tiempos de los videos (segundos). null = al final del video
   caidaImpacto: 1.85,            // segundo exacto en que Doom toca el suelo

@@ -1190,6 +1190,19 @@
     float flick = .88 + .12*noise(vec2(t*6., 3.));
     col += vec3(.35, .9, .55) * (eyes*.22 + eyeGlow*.05) * (.35 + .65*sp) * flick;
 
+    // 5b) humo verde vivo detrás de Doom: volutas que se arrastran y se enroscan despacio,
+    //     con el mismo verde oliva del humo del póster (claras que suben, oscuras que pasan)
+    float smokeMask = smoothstep(.12, .85, bg);
+    vec2 w = vec2(fbm(uv*1.6 + vec2(t*.05, -t*.02)), fbm(uv*1.6 + vec2(3.1 - t*.04, 7.7 + t*.03)));
+    float puffL = fbm(uv*vec2(2.0, 2.6) + (w - .5)*1.8 + vec2(-t*.075, t*.03));
+    float puffD = fbm(uv*vec2(3.2, 3.8) + (w - .5)*2.4 + vec2(t*.06, t*.045) + 11.3);
+    float lightS = smoothstep(.46, .8, puffL);
+    float darkS = smoothstep(.52, .86, puffD);
+    float lum = dot(col, vec3(.299, .587, .114));
+    vec3 smokeLight = vec3(.47, .55, .33) * (.75 + .5*lum);         // humo iluminado (tono del póster)
+    col = mix(col, max(col, smokeLight), lightS * .42 * smokeMask);
+    col = mix(col, col*.5 + vec3(.012, .03, .012), darkS * .38 * smokeMask);
+
     // 6) niebla que pasa por delante (abajo y a los lados)
     float fog = fbm(vec2(uv.x*2.1 - t*.035, uv.y*2.8 + t*.012));
     float fogMask = smoothstep(.55, 1., uv.y)*.7 + (1. - bodyX)*.28;
