@@ -6,15 +6,13 @@
    Para probar una escena directo:  ?escena=3  (0 a 5)
    ============================================================ */
 window.CONFIG = {
-  // ---------- PÁGINA CURSI (la trampa del inicio) ----------
+  // ---------- PÁGINA INICIAL (la trampa: "Tengo algo para ti") ----------
   paginaCursi: true,                              // false = empieza directo en la transmisión de Doom
   musicaRomantica: 'assets/audio/cancion-romantica.m4a', // tu canción (respaldo: 'assets/audio/caja-musical.m4a')
   volumenRomantica: 0.35,                         // más baja que la música de Doom, que debe predominar
-  // frases que se escriben; la ÚLTIMA se corta a la mitad cuando Doom intercepta ({n} = nombre)
+  // frases que se escriben al tocar; la ÚLTIMA se corta a la mitad cuando Doom intercepta ({n} = nombre)
   frasesCursis: [
-    'Desde hace un tiempo quería decirte algo...',
-    'Eres una persona increíble ✨',
-    'Y quería preguntarte si te gustaría salir conmigo...',
+    '¿Te gustaría salir conmigo...',
   ],
 
   // Logo plano del inicio (p. ej. 'assets/img/logo-doomsday.jpg'). '' = emblema metálico 3D con humo.
@@ -42,7 +40,8 @@ window.CONFIG = {
   volumenMusicaVoz: 0.55,                         // mientras Doom dice "He venido a recolectarte" (antes 0.12)
   musicaBoleto: '',                               // '' = Lana Del Rey sigue en el boleto y el contador
   volumenBoleto: 0.85,
-  audioCiclope: 'assets/audio/ciclope.m4a',       // entra de a poco, grita, dispara y explota
+  audioCiclope: 'assets/audio/ciclope-corto.m4a', // versión 2 s más corta (original: 'assets/audio/ciclope.m4a')
+  ciclopeSaltar: 0.4,                             // seg. que se salta al inicio del video y audio de Cíclope
   sonidoMjolnir: 'assets/audio/mjolnir2.m4a',     // electricidad, 2 truenos que se acercan, trueno + vidrio en el impacto (1.35 s)
   audioContador: 'assets/audio/contador.m4a',     // sonido original del contador, en bucle continuo
   volumenContador: 0.45,                          // se suma por debajo de la música del boleto
@@ -53,7 +52,7 @@ window.CONFIG = {
   // Si no existe, se usa el último cuadro del video.
   imagenDoom: 'assets/img/doom.jpg',
 
-  nombre: '',                   // vacío: el nombre va en el link (?n=Mariela). Sin nombre dice "Para ti" y "Recluta"
+  nombre: '',                   // vacío: el nombre va en el link (?n=Mariela). Sin nombre dice "Tú"
   deParte: '',                  // quién la invita (o usa ?de= en el link)
 
   pelicula: 'AVENGERS: DOOMSDAY',
@@ -65,13 +64,13 @@ window.CONFIG = {
   // WhatsApp de quien invita, con código de país y sin "+" (ej: '59171234567').
   // Si se deja vacío, WhatsApp dejará elegir el contacto.
   whatsapp: '',
-  mensajeWhatsapp: 'Acepto ser reclutada 🟢 Nos vemos en el cine para Avengers: Doomsday.',
+  mensajeWhatsapp: 'Acepto ser tu invitada de honor 💚 Nos vemos en el cine para Avengers: Doomsday.',
 
   // Diálogo de Doom (usa {n} para el nombre)
   dialogo: [
     '{n}...',
     'He cruzado mil realidades para encontrarte.',
-    'He venido a <b>recolectarte</b>.',
+    'He venido por <b>ti</b>.',     // el audio sigue diciendo "He venido a recolectarte"; solo cambia el subtítulo
   ],
   pregunta: '¿Te unirás a mí... en el cine?',
 
@@ -87,5 +86,5 @@ window.CONFIG = {
   // Voz real de Doom: suena en la línea número 'vozLinea' del diálogo (0 = la primera)
   vozDoom: 'assets/audio/voz-recolectarte.m4a', // voz más fuerte y presente
   volumenVoz: 1.15,                              // refuerzo extra (1 = normal; más de 1.2 puede distorsionar)
-  vozLinea: 2,                  // "He venido a recolectarte."
+  vozLinea: 2,                  // "He venido por ti." (con la voz de "He venido a recolectarte")
 };

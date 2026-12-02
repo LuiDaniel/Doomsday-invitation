@@ -8,7 +8,7 @@
   const SOUND = !!C.efectos; // solo efectos sintéticos; la música y los audios tienen su propia configuración
   const qs = new URLSearchParams(location.search);
   const GIVEN = (qs.get('n') || C.nombre || '').trim();   // nombre del link (?n=) o de config
-  const NAME = GIVEN || 'Recluta';
+  const NAME = GIVEN || 'Tú';
   const FROM = (qs.get('de') || C.deParte || '').trim();
   const START_SCENE = Math.max(0, Math.min(6, parseInt(qs.get('escena') || '0', 10) || 0));
 
@@ -146,9 +146,9 @@
   if (C.audioCiclope) { audCiclope.src = C.audioCiclope; audCiclope.preload = 'auto'; }
   else audCiclope.dataset.failed = '1';
   audCiclope.addEventListener('error', () => { audCiclope.dataset.failed = '1'; });
-  function playCiclopeAudio() {
+  function playCiclopeAudio(from = 0) {
     if (audCiclope.dataset.failed) return;
-    try { audCiclope.currentTime = 0; } catch (e) { /* nada */ }
+    try { audCiclope.currentTime = from; } catch (e) { /* nada */ }
     audCiclope.volume = 1;
     const p = audCiclope.play(); if (p) p.catch(() => {});
   }
@@ -885,40 +885,14 @@
   });
 
   /* ============================================================
-     PÁGINA CURSI (la trampa): rosas, pasteles, música romántica…
-     hasta que Doom intercepta la señal
+     PÁGINA INICIAL (la trampa): minimalista y romántica,
+     "Tengo algo para ti"… hasta que Doom intercepta la señal
      ============================================================ */
   const cute = $('#cute');
   const romantica = makeAudio(C.musicaRomantica, true);
-  const fxCute = FX($('#cuteFx'));
   let cuteAlive = !!C.paginaCursi;
-  const PETAL_COLORS = ['#ff8fb3', '#ffb3c9', '#f7a1c4', '#ffc0cb', '#e8789f', '#ffd1dc'];
-  if (!C.paginaCursi) {
-    cute.classList.add('gone');
-  } else {
-    $('#cTitle').textContent = GIVEN ? `Para ${GIVEN} 💌` : 'Para ti 💌';
-    // pétalos que caen y corazones que suben
-    const petal = (prewarm) => {
-      fxCute.add({
-        t: 'petal', x: rand(0, innerWidth), y: prewarm ? rand(-20, innerHeight) : rand(-60, -10),
-        vx: rand(-20, 20), vy: rand(28, 65), turb: rand(20, 55), drag: 1, g: 0,
-        s: rand(6, 12), rot: rand(0, 6.28), vr: rand(-2, 2), c: pick(PETAL_COLORS), a: rand(0.7, 0.95), life: rand(9, 14),
-      });
-    };
-    const heart = () => {
-      fxCute.add({
-        t: 'heart', x: rand(0, innerWidth), y: innerHeight + 20, vx: rand(-10, 10), vy: rand(-55, -28), turb: rand(10, 30), drag: 1,
-        s: rand(7, 15), rot: rand(-1, 1), vr: rand(-1, 1), c: pick(['#ff7aa8', '#ff9ec2', '#f58fb5', '#ffb6cf']), a: rand(0.35, 0.65), life: rand(10, 14),
-      });
-    };
-    for (let i = 0; i < 26; i++) petal(true);
-    (function spawn() {
-      if (!cuteAlive) return;
-      petal(false);
-      if (Math.random() < 0.35) heart();
-      setTimeout(spawn, 220);
-    })();
-  }
+  if (!C.paginaCursi) cute.classList.add('gone');
+  else if (GIVEN) $('#cName').textContent = GIVEN;
 
   // estática de la intercepción sobre la página cursi
   const cst = $('#cuteStatic'), cctx = cst.getContext('2d');
@@ -971,22 +945,21 @@
       if (p) p.then(() => fadeAudio(romantica, C.volumenRomantica ?? 0.8, 1500)).catch(() => {});
     }
     $('#cBtn').classList.add('hide');
-    $('#cSub').style.transition = 'opacity .6s';
-    $('#cSub').style.opacity = '0';
+    await sleep(350);
     const line = $('#cLine');
     const frases = C.frasesCursis || [];
     for (let i = 0; i < frases.length - 1; i++) {
-      await typeInto(line, esc(frases[i].replace('{n}', NAME)), { speed: 55 });
-      await sleep(1500);
+      await typeInto(line, esc(frases[i].replace('{n}', NAME)), { speed: 45 });
+      await sleep(900);
     }
     // la última frase se interrumpe a la mitad…
     const last = (frases[frases.length - 1] || '').replace('{n}', NAME);
     const cutAt = Math.max(4, Math.floor(last.length * 0.72));
-    await typeInto(line, esc(last.slice(0, cutAt)), { speed: 55, cursor: false });
+    await typeInto(line, esc(last.slice(0, cutAt)), { speed: 45, cursor: false });
     hijack(last.slice(0, cutAt));
   });
 
-  // DOOM INTERCEPTA: cinta que se frena, radio, estática, color corrupto, pétalos de ceniza
+  // DOOM INTERCEPTA: cinta que se frena, radio, estática, color corrupto
   async function hijack(partial) {
     const line = $('#cLine');
     // 1) primer corte de señal
@@ -997,16 +970,15 @@
     await sleep(380);
     // 2) se pierde la señal
     playAudio(radio, 1);
-    tapeStop(romantica, 1300);
+    tapeStop(romantica, 1100);
     cute.classList.add('hijack');
-    fxCute.parts.forEach((p) => { p.ash = true; p.g = 140; p.vr *= 0.3; });
     const tint = $('#cTint');
-    tint.style.transition = 'opacity 1.6s ease-in';
+    tint.style.transition = 'opacity 1.1s ease-in';
     tint.style.opacity = '0.85';
     vibrate([60, 40, 120, 40, 200]);
     const t0 = performance.now();
-    while (performance.now() - t0 < 1600) {
-      const k = (performance.now() - t0) / 1600;
+    while (performance.now() - t0 < 1100) {
+      const k = (performance.now() - t0) / 1100;
       cuteStatic = 0.2 + 0.6 * k * Math.random();
       line.innerHTML = '<span>' + corrupt(partial, 0.2 + 0.7 * k) + '</span>';
       await sleep(rand(50, 110));
@@ -2336,7 +2308,8 @@
     const bctx = fxBlast.ctx;
     const L = Math.hypot(W, H) * 1.15;
     const streaks = Array.from({ length: 60 }, () => newStreak({}, L, true));
-    const T = { charge: 550, up: 1000, turn: 1250, white: 500 };
+    // versión corta (~1.6 s menos): el boleto aparece antes
+    const T = { charge: 250, up: 500, turn: 650, white: 300 };
     const t0 = performance.now();
     exposureEl.style.setProperty('--ex', (eye.x / W) * 100 + '%');
     exposureEl.style.setProperty('--ey', (eye.y / H) * 100 + '%');
@@ -2406,8 +2379,10 @@
     if (videoOk) {
       s4.classList.add('has-video');
       log.textContent = 'SEÑAL X DETECTADA · OBJETIVO: ' + NAME.toUpperCase();
-      vCiclope.currentTime = 0;
-      playCiclopeAudio();           // entra de a poco; el grito cae justo en el disparo
+      // se salta el giro inicial (0.4 s) en video y audio a la vez, para que sigan sincronizados
+      const SKIP = Math.min(C.ciclopeSaltar ?? 0.4, Math.max(0, (vCiclope.duration || 0) - 1));
+      vCiclope.currentTime = SKIP;
+      playCiclopeAudio(SKIP);       // el grito cae justo en el disparo
       await playVideo(vCiclope);
       fadeFromBlack(400);
       await ended(vCiclope);
