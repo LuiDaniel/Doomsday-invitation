@@ -1660,7 +1660,15 @@
       if (ok) { si.classList.add('has-video'); vBoton.play().catch(() => {}); }
       else vBoton.remove();
     });
-    await typeInto($('#question'), esc(C.pregunta), { speed: 50, speak: true });
+    await typeInto($('#qA'), esc(C.pregunta), { speed: 50, speak: true });
+    const ql = $('#qLogo');
+    if (C.preguntaLogo) {
+      ql.src = C.preguntaLogo;
+      await sleep(250);
+      ql.classList.add('on');
+      await sleep(900);
+    } else ql.remove();
+    if (C.preguntaFin) await typeInto($('#qB'), esc(C.preguntaFin), { speed: 50, speak: true });
     decisionOn = true;
   }
 

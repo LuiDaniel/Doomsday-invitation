@@ -351,6 +351,17 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   letter-spacing: .03em; color: #ecebe6;
   text-shadow: 0 2px 14px rgba(0,0,0,.95);
 }
+.question .q-text { margin: 0; min-height: 1.2em; white-space: nowrap; font-size: min(1em, 2.7cqw); }
+/* logo de la película dentro de la pregunta: bordes difuminados para fundirse con el fondo */
+.question .q-logo {
+  display: block; width: 112%; margin: .5em 0 .45em -6%;
+  aspect-ratio: 1680 / 680; object-fit: contain;
+  opacity: 0; transform: scale(.92); filter: blur(6px) drop-shadow(0 0 18px rgba(70,255,120,.25));
+  transition: opacity 1s ease, transform 1.2s cubic-bezier(.2,.9,.3,1), filter 1s ease;
+  -webkit-mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, #000 62%, rgba(0,0,0,.55) 82%, transparent 100%);
+          mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, #000 62%, rgba(0,0,0,.55) 82%, transparent 100%);
+}
+.question .q-logo.on { opacity: 1; transform: scale(1); filter: blur(0) drop-shadow(0 0 18px rgba(70,255,120,.25)); }
 
 /* botón SÍ: el video de Doom dentro de un aro metálico (sello de Latveria) */
 .btn-si {

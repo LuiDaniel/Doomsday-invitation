@@ -72,7 +72,10 @@ window.CONFIG = {
     'He cruzado mil realidades para encontrarte.',
     'He venido por <b>ti</b>.',     // el audio sigue diciendo "He venido a recolectarte"; solo cambia el subtítulo
   ],
-  pregunta: '¿Vendrás conmigo... al cine?',
+  // Pregunta final: texto + logo de la película + texto
+  pregunta: '¿QUIERES IR A VER',
+  preguntaLogo: 'assets/img/logo-pregunta.png', // logo con bordes difuminados ('' = sin logo)
+  preguntaFin: 'CONMIGO?',
 
   // Tiempos de los videos (segundos). null = al final del video
   caidaImpacto: 1.85,            // segundo exacto en que Doom toca el suelo
